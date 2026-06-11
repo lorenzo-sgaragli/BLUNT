@@ -438,56 +438,50 @@
         <div id="vincitore-nome-banner" style="font-size:1.8rem; font-weight:900; color:#00ccff; margin-bottom:30px; text-transform:uppercase;">NOME GIOCATORE</div>
         <div id="vincitore-carta-box" style="background:white; color:black; width:240px; height:320px; border-radius:18px; padding:25px; text-align:left; font-size:1.4rem; font-weight:800; display:flex; flex-direction:column; justify-content:between; box-shadow:0 0 40px rgba(255,255,255,0.4);">
             <span id="vincitore-testo-carta">Testo della risposta vincente...</span>
-            <span style="font-size:0.7rem; color:#ff2a5f; font-weight:900; text-align:right;">BLUNT GAME</span>
+            <span style="font-size:0.7rem; color:#ff2a5f; font-weight:900; text-align:right;">BLUNT</span>
         </div>
     </div>
 
     <script>
-        // STRUTTURE APERTE COMPLEMENTARI E DOPPIE RISPOSTE
+        // STRUTTURA DEFINITIVA CORRETTA: DOMANDE APERTE, RISPOSTE SECCHE
         const mazzoLocale = {
             domande: [
-                "Cosa ha causato il silenzio imbarazzante durante la cena di Natale?",
-                "La vera ragione per cui mio padre ha abbandonato la famiglia.",
-                "Qual è il modo migliore per sbarazzarsi di un corpo senza lasciare tracce?",
-                "Cosa si nasconde realmente dietro il crollo demografico in Italia?",
-                "L'ultima ricerca Google di un terrorista prima di saltare in aria.",
-                "Cosa provocherà sicuramente la Terza Guerra Mondiale?",
-                "La cosa peggiore da urlare dentro un reparto di oncologia pediatrica.",
-                "______: l'attrazione principale del prossimo parco a tema illegale.",
-                "Cosa usa il Papa quando vuole trasgredire in segreto?",
-                "Qual è il vero segreto custodito nei sotterranei del Vaticano?",
-                "La scusa perfetta per giustificare una strage familiare.",
-                "Cosa rende un funerale fottutamente indimenticabile?",
-                "______: l'unica cosa che tiene ancora in piedi l'economia del terzo mondo."
+                "L'ultimo desiderio di un condannato a morte è stato: ..............",
+                "Secondo l'università di Oxford, ....... e ....... sono strettamente collegati.",
+                "Durante la cena di Natale, il nonno ha rovinato l'atmosfera tirando fuori ..............",
+                "Nei laboratori segreti governativi hanno scoperto che la causa dell'omosessualità è ..............",
+                "La nuova app di tendenza tra i giovani serve a monitorare ..............",
+                "Per ristabilire l'ordine pubblico in centro, il sindaco ha proposto di usare ..............",
+                "Cosa nasconde il Papa sotto la tunica durante le cerimonie ufficiali? ..............",
+                "Nel mio testamento ho specificato che tutti i miei beni andranno a ..............",
+                "La vera causa dietro l'estinzione dei dinosauri è stata ..............",
+                "La cosa peggiore da lanciare dal palco durante un concerto benefico è ..............",
+                "Cosa tiene in piedi l'economia dei paesi sottosviluppati? ....... e ......."
             ],
             risposte: [
-                "l'ultimo desiderio di un condannato a morte è stato..............",
-                "scoprire un tumore al cervello al quarto grado il giorno del compleanno..............",
-                "fare l'inchino con la barca come il Capitano sulla Concordia..............",
-                "picchiare un gruppo di terroni per ristabilire l'ordine..............",
-                "gli ebrei..............",
-                "i negri..............",
-                "lampedusa..............",
-                "auschwitz..............",
-                "usare i feti abortiti come palline da stress..............",
-                "la linea comica di una strage scolastica..............",
-                "secondo l'università di Oxford ....... e ....... sono strettamente collegati.",
-                "gerry Scotti che ride davanti ai filmati del cancro..............",
-                "la morte improvvisa di un neonato lasciata irrisolta..............",
-                "un prete pedofilo colto da un infarto fulminante durante la messa..............",
-                "sterilizzare i poveri a tradimento per risparmiare sui sussidi..............",
-                "l'odore acre dei corpi cremati..............",
-                "mettere sotto un intero gruppo di ciclisti in autostrada..............",
-                "vendere organi sul dark web per pagarsi la vacanza..............",
-                "un attentato kamikaze fallito a causa del ritardo dei treni..............",
-                "lo sbarco dei clandestini usato come tiro al bersaglio..............",
-                "la sedia a rotelle di un disabile rubata e lanciata dalle scale..............",
-                "una rissa tra mendicanti per un pezzo di pane ammuffito..............",
-                "donare sangue infetto solo per guardare il mondo bruciare..............",
-                "abbandonare la nonna all'autogrill sotto il sole di agosto..............",
-                "un cannone spara-ceneri umane al posto dei coriandoli..............",
-                "nei laboratori segreti hanno scoperto che ....... e ....... accelerano la mutazione.",
-                "la causa principale della cecità improvvisa è legata a.............."
+                "Scoprire un tumore al cervello al quarto grado il giorno del compleanno",
+                "Fare l'inchino con la barca come il Capitano",
+                "Picchiare un gruppo di terroni per ristabilire l'ordine",
+                "Gli ebrei",
+                "I negri",
+                "Lampedusa",
+                "Auschwitz",
+                "Feti abortiti usati come palline da stress",
+                "La linea comica di una strage scolastica",
+                "Gerry Scotti che ride davanti ai malati di cancro",
+                "La morte improvvisa di un neonato lasciata irrisolta",
+                "Un prete pedofilo colto da infarto durante la messa",
+                "Sterilizzare i poveri a tradimento",
+                "L'odore acre dei corpi cremati",
+                "Mettere sotto un gruppo di ciclisti in autostrada",
+                "Vendere organi sul dark web per pagarsi le vacanze",
+                "Un attentato kamikaze fallito per il ritardo dei treni",
+                "Lo sbarco dei clandestini usato come tiro al bersaglio",
+                "La sedia a rotelle di un disabile lanciata dalle scale",
+                "Una rissa tra mendicanti per un pezzo di pane ammuffito",
+                "Donare sangue infetto solo per guardare il mondo bruciare",
+                "Abbandonare la nonna all'autogrill sotto il sole di agosto",
+                "Un cannone spara-ceneri umane al posto dei coriandoli"
             ]
         };
 
@@ -729,7 +723,7 @@
                 return;
             }
 
-            // RENDERING CARTE GIOCATE SUL TAVOLO (Visibili a TUTTI in tempo reale come dorsi coperti)
+            // RENDERING TIME-REAL: i dorsi compaiono immediatamente a schermo per tutti
             giocate.forEach(() => {
                 const c = document.createElement("div");
                 c.className = "mini-carta-banco";
