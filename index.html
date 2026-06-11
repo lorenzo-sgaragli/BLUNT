@@ -443,7 +443,7 @@
     </div>
 
     <script>
-        // MAZZI SENZA CENSURA CON BLACK HUMOR COMPLETO
+        // STRUTTURE APERTE COMPLEMENTARI E DOPPIE RISPOSTE
         const mazzoLocale = {
             domande: [
                 "Cosa ha causato il silenzio imbarazzante durante la cena di Natale?",
@@ -461,29 +461,33 @@
                 "______: l'unica cosa che tiene ancora in piedi l'economia del terzo mondo."
             ],
             risposte: [
-                "Scoprire un tumore al cervello al quarto grado il giorno del compleanno.",
-                "Fare l'inchino con la barca come il Capitano sulla Concordia.",
-                "Picchiare un gruppo di terroni per ristabilire l'ordine.",
-                "Gli ebrei.",
-                "I negri.",
-                "Lampedusa.",
-                "Auschwitz.",
-                "Usare i feti abortiti come palline da stress.",
-                "La linea comica di una strage scolastica.",
-                "Gerry Scotti che ride davanti ai filmati del cancro.",
-                "La morte improvvisa di un neonato lasciata irrisolta.",
-                "Un prete pedofilo colto da un infarto fulminante durante la messa.",
-                "Sterilizzare i poveri a tradimento per risparmiare sui sussidi.",
-                "L'odore acre dei corpi cremati.",
-                "Mettere sotto un intero gruppo di ciclisti in autostrada.",
-                "Vendere organi sul dark web per pagarsi la vacanza.",
-                "Un attentato kamikaze fallito a causa del ritardo dei treni.",
-                "Lo sbarco dei clandestini usato come tiro al bersaglio.",
-                "La sedia a rotelle di un disabile rubata e lanciata dalle scale.",
-                "Una rissa tra mendicanti per un pezzo di pane ammuffito.",
-                "Donare sangue infetto solo per guardare il mondo bruciare.",
-                "Abbandonare la nonna all'autogrill sotto il sole di agosto.",
-                "Un cannone spara-ceneri umane al posto dei coriandoli."
+                "l'ultimo desiderio di un condannato a morte è stato..............",
+                "scoprire un tumore al cervello al quarto grado il giorno del compleanno..............",
+                "fare l'inchino con la barca come il Capitano sulla Concordia..............",
+                "picchiare un gruppo di terroni per ristabilire l'ordine..............",
+                "gli ebrei..............",
+                "i negri..............",
+                "lampedusa..............",
+                "auschwitz..............",
+                "usare i feti abortiti come palline da stress..............",
+                "la linea comica di una strage scolastica..............",
+                "secondo l'università di Oxford ....... e ....... sono strettamente collegati.",
+                "gerry Scotti che ride davanti ai filmati del cancro..............",
+                "la morte improvvisa di un neonato lasciata irrisolta..............",
+                "un prete pedofilo colto da un infarto fulminante durante la messa..............",
+                "sterilizzare i poveri a tradimento per risparmiare sui sussidi..............",
+                "l'odore acre dei corpi cremati..............",
+                "mettere sotto un intero gruppo di ciclisti in autostrada..............",
+                "vendere organi sul dark web per pagarsi la vacanza..............",
+                "un attentato kamikaze fallito a causa del ritardo dei treni..............",
+                "lo sbarco dei clandestini usato come tiro al bersaglio..............",
+                "la sedia a rotelle di un disabile rubata e lanciata dalle scale..............",
+                "una rissa tra mendicanti per un pezzo di pane ammuffito..............",
+                "donare sangue infetto solo per guardare il mondo bruciare..............",
+                "abbandonare la nonna all'autogrill sotto il sole di agosto..............",
+                "un cannone spara-ceneri umane al posto dei coriandoli..............",
+                "nei laboratori segreti hanno scoperto che ....... e ....... accelerano la mutazione.",
+                "la causa principale della cecità improvvisa è legata a.............."
             ]
         };
 
@@ -566,7 +570,7 @@
                         document.getElementById("victory-screen").classList.remove("active");
                     }
                     
-                    costruisciTavoloGeometrico(stanza);
+                    costruisciTavoloGeometrico(snapshot);
                 }
             });
         }
@@ -611,7 +615,8 @@
             }
         }
 
-        function costruisciTavoloGeometrico(stanza) {
+        function costruisciTavoloGeometrico(snapshot) {
+            const stanza = snapshot.val();
             const anello = document.getElementById("posti-anello");
             anello.innerHTML = "";
             const giocatori = stanza.giocatori; const elencoNomi = Object.keys(giocatori);
@@ -619,8 +624,6 @@
 
             for (let i = 0; i < 10; i++) {
                 const angolo = (i * 36) * (Math.PI / 180); 
-                
-                // Raggi diversi: l'avatar sta sul legno, i testi si sviluppano verso l'esterno
                 const raggioAvatar = 37; 
                 const raggioTesti = 52; 
 
@@ -636,7 +639,6 @@
                     if (stanza.zar === nomeG) divPosto.classList.add("is-zar");
                     if (nomeG === mioNome) divPosto.classList.add("is-me");
                     
-                    // L'avatar rimane fisso, il nome e i punti vengono posizionati geometricamente all'esterno rispetto all'angolo
                     divPosto.innerHTML = `
                         <div class="player-disegno">${iconeDisegni[i]}</div>
                         <div style="position: absolute; left: ${((tx-ax)*4) + 50}%; top: ${((ty-ay)*4) + 50}%; transform: translate(-50%, -50%); display:flex; flex-direction:column; align-items:center; gap:2px; pointer-events:none;">
@@ -654,7 +656,7 @@
             document.getElementById("istruzioni-turno").innerText = amI_Zar ? "👑 Sei lo ZAR. Attendi le mosse degli altri." : "🃏 Seleziona una risposta e premi il badge per confermare:";
             
             disegnaManoBassa(stanza, amI_Zar);
-            disegnaBancoCentrale(stanza, amI_Zar);
+            disegnaBancoCentrale(snapshot, amI_Zar);
         }
 
         function azioneMazzoNero() {
@@ -695,7 +697,6 @@
                         .then(() => {
                             mieCarteBianche.splice(idx, 1);
                             idCartaSelezionataMano = null;
-                            costruisciTavoloGeometrico(stanza);
                         });
                     } else {
                         idCartaSelezionataMano = idx;
@@ -706,7 +707,8 @@
             });
         }
 
-        function disegnaBancoCentrale(stanza, amI_Zar) {
+        function disegnaBancoCentrale(snapshot, amI_Zar) {
+            const stanza = snapshot.val();
             const banco = document.getElementById("banco-carte");
             const triggerBox = document.getElementById("showroom-trigger-box");
             banco.innerHTML = "";
@@ -727,6 +729,7 @@
                 return;
             }
 
+            // RENDERING CARTE GIOCATE SUL TAVOLO (Visibili a TUTTI in tempo reale come dorsi coperti)
             giocate.forEach(() => {
                 const c = document.createElement("div");
                 c.className = "mini-carta-banco";
